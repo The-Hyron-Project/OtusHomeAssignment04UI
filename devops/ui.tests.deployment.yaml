@@ -1,0 +1,28 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: ui-tests
+spec:
+  backoffLimit: 0
+  template:
+    metadata:
+      labels:
+        { app: ui }
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: uitests
+          image: registry:5000/ui-tests
+          imagePullPolicy: IfNotPresent
+          args:
+            - "-Dbrowser.name=chrome"
+            - "-Dmoon.ip=__MOON_IP__"
+          volumeMounts:
+            - name: allure-results
+              mountPath: /allure_report
+      volumes:
+        - name: allure-results
+          hostPath:
+            path: /allure_report
+            type: DirectoryOrCreate
+
