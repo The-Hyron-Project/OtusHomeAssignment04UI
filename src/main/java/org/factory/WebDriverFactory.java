@@ -52,7 +52,7 @@ public class WebDriverFactory {
         ;
 
         try {
-          return new RemoteWebDriver(new URL("http:" + System.getProperty("base.url") + ":4444/wd/hub"), options);
+          return new RemoteWebDriver(new URL("http://" + System.getProperty("moon.ip") + ":4444/wd/hub"), options);
         } catch (MalformedURLException e) {
           throw new RuntimeException(e);
         }

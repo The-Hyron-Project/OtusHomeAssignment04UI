@@ -35,7 +35,7 @@
 
         <base.url>https://wishlist.otus.kartushin.su</base.url>
         <browser.name>chrome</browser.name>
-        <moon.ip></moon.ip>
+        <moon.ip>localhost</moon.ip>
     </properties>
 
     <dependencyManagement>
